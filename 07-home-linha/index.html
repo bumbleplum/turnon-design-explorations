@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Pitch material for Turnon: not for search engines -->
+<meta name="robots" content="noindex, nofollow">
+<title>Turnon Consulting · protótipo · Home, variante A: Uma linha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B6B69}a:hover{color:#0A3A3F}
+a:focus-visible{outline:3px solid #0B6B69;outline-offset:4px}
+.draw{stroke-dasharray:1;animation:draw 2s cubic-bezier(.65,0,.35,1) both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.rise{animation:rise .9s cubic-bezier(.22,.8,.24,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.btn{transition:background .35s cubic-bezier(.22,.8,.24,1),color .35s,padding .35s cubic-bezier(.22,.8,.24,1)}
+.btn-p:hover{background:#0A3A3F!important;color:#FFFFFF!important;padding-right:36px!important}
+.btn-g:hover{background:#0B6B69!important;color:#FFFFFF!important}
+.card{transition:border-radius .6s cubic-bezier(.22,.8,.24,1),transform .6s cubic-bezier(.22,.8,.24,1),background .4s,color .4s}
+.card svg{transition:transform .8s cubic-bezier(.22,.8,.24,1)}.card path{transition:stroke .4s}.card p{transition:color .4s}
+@media (hover:hover){.card:hover,.card:focus-visible{background:#0B6B69!important;color:#FFFFFF!important;border-radius:24px 40px 40px 120px!important;transform:translateY(-6px)}
+.card:hover p,.card:focus-visible p{color:#E6F4F2!important}.card:hover svg,.card:focus-visible svg{transform:translate(-14px,10px) rotate(-4deg)}.card:hover path,.card:focus-visible path{stroke:#7FD6CC}}
+.linha path,.chega path{stroke-dasharray:1}
+@supports (animation-timeline: scroll()){@media (min-width:861px){
+.linha path{animation:linha linear both;animation-timeline:scroll()}
+.chega path{animation:chega linear both;animation-timeline:scroll()}
+.chega g{animation:aneis linear both;animation-timeline:scroll()}
+@keyframes passo1{0%,53.1%{opacity:.15;transform:scale(.55)}55.3%,100%{opacity:1;transform:scale(1)}}
+.cols4 li:nth-child(1) .passo{animation:passo1 linear both;animation-timeline:scroll()}
+@keyframes passo2{0%,55.5%{opacity:.15;transform:scale(.55)}57.7%,100%{opacity:1;transform:scale(1)}}
+.cols4 li:nth-child(2) .passo{animation:passo2 linear both;animation-timeline:scroll()}
+@keyframes passo3{0%,56.1%{opacity:.15;transform:scale(.55)}58.3%,100%{opacity:1;transform:scale(1)}}
+.cols4 li:nth-child(3) .passo{animation:passo3 linear both;animation-timeline:scroll()}
+@keyframes passo4{0%,56.8%{opacity:.15;transform:scale(.55)}59.0%,100%{opacity:1;transform:scale(1)}}
+.cols4 li:nth-child(4) .passo{animation:passo4 linear both;animation-timeline:scroll()}
+}}
+@keyframes linha{0.0%{stroke-dashoffset:0.900}2.5%{stroke-dashoffset:0.878}5.0%{stroke-dashoffset:0.855}7.5%{stroke-dashoffset:0.833}10.0%{stroke-dashoffset:0.810}12.5%{stroke-dashoffset:0.788}15.0%{stroke-dashoffset:0.765}17.5%{stroke-dashoffset:0.660}20.0%{stroke-dashoffset:0.640}22.5%{stroke-dashoffset:0.620}25.0%{stroke-dashoffset:0.600}27.5%{stroke-dashoffset:0.580}30.0%{stroke-dashoffset:0.560}32.5%{stroke-dashoffset:0.540}35.0%{stroke-dashoffset:0.510}37.5%{stroke-dashoffset:0.459}40.0%{stroke-dashoffset:0.439}42.5%{stroke-dashoffset:0.419}45.0%{stroke-dashoffset:0.399}47.5%{stroke-dashoffset:0.381}50.0%{stroke-dashoffset:0.363}52.5%{stroke-dashoffset:0.344}55.0%{stroke-dashoffset:0.326}57.5%{stroke-dashoffset:0.170}60.0%{stroke-dashoffset:0.158}62.5%{stroke-dashoffset:0.146}65.0%{stroke-dashoffset:0.135}67.5%{stroke-dashoffset:0.124}70.0%{stroke-dashoffset:0.113}72.5%{stroke-dashoffset:0.101}75.0%{stroke-dashoffset:0.090}77.5%{stroke-dashoffset:0.079}80.0%{stroke-dashoffset:0.065}82.5%{stroke-dashoffset:0.013}85.0%{stroke-dashoffset:0.000}87.5%{stroke-dashoffset:0.000}90.0%{stroke-dashoffset:0.000}92.5%{stroke-dashoffset:0.000}95.0%{stroke-dashoffset:0.000}97.5%{stroke-dashoffset:0.000}100.0%{stroke-dashoffset:0.000}}
+@keyframes chega{0%,82.4%{stroke-dashoffset:1}85.9%,100%{stroke-dashoffset:0}}
+@keyframes aneis{0%,84.9%{opacity:0;transform:scale(.8)}87.9%,100%{opacity:1;transform:scale(1)}}
+@media (max-width:860px){.linha{display:none}}
+@media (min-width:861px) and (max-width:1439px){.pg{zoom:0.9722}}
+@media (min-width:861px) and (max-width:1399px){.pg{zoom:0.9444}}
+@media (min-width:861px) and (max-width:1359px){.pg{zoom:0.9167}}
+@media (min-width:861px) and (max-width:1319px){.pg{zoom:0.8889}}
+@media (min-width:861px) and (max-width:1279px){.pg{zoom:0.8611}}
+@media (min-width:861px) and (max-width:1239px){.pg{zoom:0.8333}}
+@media (min-width:861px) and (max-width:1199px){.pg{zoom:0.8056}}
+@media (min-width:861px) and (max-width:1159px){.pg{zoom:0.7778}}
+@media (min-width:861px) and (max-width:1119px){.pg{zoom:0.7500}}
+@media (min-width:861px) and (max-width:1079px){.pg{zoom:0.7222}}
+@media (min-width:861px) and (max-width:1039px){.pg{zoom:0.6944}}
+@media (min-width:861px) and (max-width:999px){.pg{zoom:0.6667}}
+@media (min-width:861px) and (max-width:959px){.pg{zoom:0.6389}}
+@media (min-width:861px) and (max-width:919px){.pg{zoom:0.6111}}
+@media (min-width:861px) and (max-width:879px){.pg{zoom:0.5833}}
+@media (min-width:861px) and (max-width:1240px){.pg .tn-bar{flex-wrap:nowrap!important;height:84px!important;padding:0 48px!important}.pg .tn-nav{order:0!important;width:auto!important;overflow-x:visible!important}.pg .tn-cta{display:inline-flex!important}}
+@media (max-width:860px){.split{grid-template-columns:1fr!important}.cols3{grid-template-columns:1fr!important}.cols4{grid-template-columns:1fr!important}.wrap{padding:0 20px!important}.h1{font-size:44px!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{margin:0}
+.tn-nav a.tn-link{transition:background .3s cubic-bezier(.22,.8,.24,1),color .3s}
+.tn-nav a.tn-link:hover{background:#EDE6D8;color:#12292C}
+.tn-nav a:focus-visible,.tn-cta:focus-visible{outline:3px solid #0B6B69;outline-offset:3px}
+.tn-cta{transition:background .35s cubic-bezier(.22,.8,.24,1),padding .35s cubic-bezier(.22,.8,.24,1)}
+.tn-cta:hover{background:#0A3A3F;padding-right:30px}
+.tn-logo path,.tn-logo circle{stroke-dasharray:1;animation:tnDraw 1.1s cubic-bezier(.65,0,.35,1) both}
+@keyframes tnDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (max-width:1240px){.tn-bar{flex-wrap:wrap;height:auto!important;padding:14px 20px!important}.tn-nav{order:3;width:100%;overflow-x:auto}.tn-cta{display:none!important}}
+@media (prefers-reduced-motion:reduce){.tn-logo path,.tn-logo circle{animation:none}.tn-cta,.tn-nav a.tn-link{transition:none}}
+body{margin:0}
+.tn-foot a{color:#D9EDEA;text-decoration:none}.tn-foot a:hover{color:#FFFFFF;text-decoration:underline}
+.tn-foot a:focus-visible{outline:3px solid #7FD6CC;outline-offset:3px}
+.proto-bar{margin:0;padding:7px 16px;background:#12292C;color:#F7F4EE;font:500 13px/1.4 Manrope,system-ui,sans-serif;text-align:center}
+
+</style>
+</head>
+<body>
+<p class="proto-bar" role="note">Protótipo de design para avaliação. Não é o site oficial; o logótipo e alguns conteúdos são provisórios.</p>
+<div><div class="pg" style="font-family: Manrope, system-ui, sans-serif; background: rgb(247, 244, 238); color: rgb(18, 41, 44); font-size: 17px; line-height: 1.65;">
+  <div><header style="position: sticky; top: 0px; z-index: 10; background: rgba(247, 244, 238, 0.92); backdrop-filter: blur(10px); font-family: Manrope, system-ui, sans-serif; color: rgb(18, 41, 44); border-bottom: 1px solid rgba(18, 41, 44, 0.08);">
+  <div class="tn-bar" style="max-width: 1200px; margin: 0px auto; padding: 0px 48px; height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+    <a href="./" aria-label="Turnon Consulting, página inicial" style="display: flex; align-items: center; gap: 12px; color: rgb(18, 41, 44); text-decoration: none; font-family: Fraunces, Georgia, serif; font-size: 19px; font-weight: 500; white-space: nowrap;">
+      <svg class="tn-logo" width="56" height="38" viewBox="0 0 56 38" fill="none" stroke="#0B6B69" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="overflow: visible;">
+        <path pathLength="1" d="M0 33C14 33 18 7 34 7"></path>
+        <path pathLength="1" d="M0 28C13 28 17 12 32 12" style="animation-delay: 0.09s;"></path>
+        <path pathLength="1" d="M0 23C11 23 15 17 30 17" style="animation-delay: 0.18s;"></path>
+        <circle pathLength="1" cx="42" cy="19" r="4" style="animation-delay: 0.36s;"></circle>
+        <circle pathLength="1" cx="42" cy="19" r="9" style="animation-delay: 0.45s;"></circle>
+      </svg>
+      <span>Turnon Consulting</span>
+    </a>
+    <nav class="tn-nav" aria-label="Principal">
+      <ul style="display: flex; gap: 4px; list-style: none; margin: 0px; padding: 0px;">
+        
+          <li><a class="tn-link" href="./" aria-current="page" style="display: block; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; background: rgb(237, 230, 216); color: rgb(11, 107, 105);"><span class="sc-interp">Home</span></a></li>
+        
+          <li><a class="tn-link" href="../06-site/sobre.html" style="display: block; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; color: rgb(74, 99, 102);"><span class="sc-interp">Sobre nós</span></a></li>
+        
+          <li><a class="tn-link" href="../06-site/solucoes.html" style="display: block; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; color: rgb(74, 99, 102);"><span class="sc-interp">Soluções</span></a></li>
+        
+          <li><a class="tn-link" href="../06-site/resultados.html" style="display: block; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; color: rgb(74, 99, 102);"><span class="sc-interp">Resultados Reais</span></a></li>
+        
+          <li><a class="tn-link" href="../06-site/abordagem.html" style="display: block; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; color: rgb(74, 99, 102);"><span class="sc-interp">Abordagem</span></a></li>
+        
+          <li><a class="tn-link" href="../06-site/contactos.html" style="display: block; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; color: rgb(74, 99, 102);"><span class="sc-interp">Contactos</span></a></li>
+        
+      </ul>
+    </nav>
+    <a class="tn-cta" href="../06-site/contactos.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: rgb(11, 107, 105); color: rgb(255, 255, 255); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap;">Iniciar Conversa <span aria-hidden="true">→</span></a>
+  </div></header></div>
+  <main id="main" style="position: relative;">
+    <svg class="linha" width="1440" height="3669" viewBox="0 0 1440 3669" fill="none" stroke="#0B6B69" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 50%; top: 0px; margin-left: -720px; pointer-events: none;">
+      <path pathLength="1" opacity=".75" d="M1010 300C985 328 912 418 860 470C808 522 773 580 700 610C627 640 512 637 420 650C328 663 213 665 150 690C87 715 47 761 44 800C41 839 31 898 130 925C229 952 465 951 640 962C815 973 1058 965 1180 990C1302 1015 1339 1038 1372 1110C1405 1182 1390 1343 1376 1420C1362 1497 1376 1542 1290 1570C1204 1598 982 1578 860 1590C738 1602 653 1605 560 1640C467 1675 378 1747 300 1800C222 1853 133 1908 90 1960C47 2012 36 2060 44 2110C52 2160 31 2233 140 2262C249 2291 515 2286 700 2286C885 2286 1138 2244 1250 2262C1362 2280 1352 2304 1374 2396C1396 2488 1386 2708 1380 2816C1374 2924 1372 2995 1340 3044C1308 3093 1247 3098 1190 3112C1133 3126 1052 3109 1000 3126C948 3143 900 3201 880 3216"></path>
+      <path pathLength="1" opacity=".45" d="M1020 314C995 342 922 432 870 484C818 536 783 594 710 624C637 654 522 651 430 664C338 677 223 679 160 704C97 729 57 775 54 814C51 853 41 912 140 939C239 966 475 965 650 976C825 987 1068 979 1190 1004C1312 1029 1349 1052 1382 1124C1415 1196 1400 1357 1386 1434C1372 1511 1386 1556 1300 1584C1214 1612 992 1592 870 1604C748 1616 663 1619 570 1654C477 1689 388 1761 310 1814C232 1867 143 1922 100 1974C57 2026 46 2074 54 2124C62 2174 41 2247 150 2276C259 2305 525 2300 710 2300C895 2300 1148 2258 1260 2276C1372 2294 1362 2318 1384 2410C1406 2502 1396 2722 1390 2830C1384 2938 1382 3009 1350 3058C1318 3107 1257 3112 1200 3126C1143 3140 1062 3123 1010 3140C958 3157 910 3215 890 3230"></path>
+      <path pathLength="1" opacity=".25" d="M1030 328C1005 356 932 446 880 498C828 550 793 608 720 638C647 668 532 665 440 678C348 691 233 693 170 718C107 743 67 789 64 828C61 867 51 926 150 953C249 980 485 979 660 990C835 1001 1078 993 1200 1018C1322 1043 1359 1066 1392 1138C1425 1210 1410 1371 1396 1448C1382 1525 1396 1570 1310 1598C1224 1626 1002 1606 880 1618C758 1630 673 1633 580 1668C487 1703 398 1775 320 1828C242 1881 153 1936 110 1988C67 2040 56 2088 64 2138C72 2188 51 2261 160 2290C269 2319 535 2314 720 2314C905 2314 1158 2272 1270 2290C1382 2308 1372 2332 1394 2424C1416 2516 1406 2736 1400 2844C1394 2952 1392 3023 1360 3072C1328 3121 1267 3126 1210 3140C1153 3154 1072 3137 1020 3154C968 3171 920 3229 900 3244"></path>
+    </svg>
+
+    <section aria-labelledby="h-hero" class="wrap split" style="max-width: 1200px; margin: 0px auto; padding: 56px 48px 112px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: center; position: relative; z-index: 1;">
+      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 24px;">
+        <p class="rise" style="animation-delay: 1.1s; margin: 0px; display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px 8px 10px; border: 1px solid rgba(11, 107, 105, 0.35); border-radius: 999px; background: rgba(255, 255, 255, 0.6); color: rgb(11, 107, 105); font-size: 14px; font-weight: 600;"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: rgb(11, 107, 105); display: inline-flex; align-items: center; justify-content: center;"><span style="width: 6px; height: 6px; border-radius: 50%; border: 2px solid rgb(247, 244, 238);"></span></span>Parceiro Oficial Blanchard em Portugal</p>
+        <h1 id="h-hero" class="h1 rise" style="animation-delay: 0.8s; margin: 0px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 80px; line-height: 1.04; letter-spacing: -0.02em;">Energize Your <span style="color: rgb(11, 107, 105);">Development</span></h1>
+        <p class="rise" style="animation-delay: 1.2s; margin: 0px; max-width: 36ch; font-size: 20px; color: rgb(74, 99, 102);">Desbloqueamos o desenvolvimento, promovemos a eficácia da liderança e sustentamos decisões críticas de talento.</p>
+        <div class="rise" style="animation-delay: 1.4s; display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px;">
+          <a class="btn btn-p" href="../06-site/contactos.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 999px; background: rgb(11, 107, 105); color: rgb(255, 255, 255); font-weight: 600; text-decoration: none; border: 1.5px solid rgb(11, 107, 105);">Iniciar Conversa <span aria-hidden="true">→</span></a>
+          <a class="btn btn-g" href="../06-site/solucoes.html" style="display: inline-flex; align-items: center; padding: 16px 28px; border-radius: 999px; color: rgb(11, 107, 105); font-weight: 600; text-decoration: none; border: 1.5px solid rgb(11, 107, 105);">Conhecer Soluções</a>
+        </div>
+      </div>
+      <div aria-hidden="true" style="position: relative; height: 540px; border-radius: 40px 40px 200px; background: rgb(10, 58, 63); overflow: hidden;">
+        <svg viewBox="0 0 520 540" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" style="position: absolute; inset: 0px; width: 100%; height: 100%;">
+          <g stroke="#7FD6CC" stroke-width="3">
+            <path class="draw" pathLength="1" d="M-20 470C170 470 200 110 420 110S560 60 560 60" style="animation-delay: 0.5s;"></path>
+            <path class="draw" pathLength="1" d="M-20 430C160 430 190 140 410 140S560 100 560 100" style="animation-delay: 0.59s;"></path>
+            <path class="draw" pathLength="1" d="M-20 390C150 390 180 170 400 170S560 140 560 140" style="animation-delay: 0.68s;"></path>
+            <path class="draw" pathLength="1" d="M-20 350C140 350 170 200 390 200S560 180 560 180" style="animation-delay: 0.77s;"></path>
+            <path class="draw" pathLength="1" d="M-20 310C130 310 160 230 380 230S560 220 560 220" style="animation-delay: 0.86s;"></path>
+          </g>
+          <g stroke="#F7F4EE" stroke-width="2" class="rise" style="animation-delay: 1.8s;">
+            <circle cx="310" cy="270" r="40"></circle><circle cx="310" cy="270" r="86" opacity=".6"></circle><circle cx="310" cy="270" r="136" opacity=".3"></circle>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section aria-label="O que nos distingue" class="wrap" style="max-width: 1200px; margin: 0px auto; padding: 0px 48px 104px; position: relative; z-index: 1;">
+      <ul class="cols3" style="list-style: none; margin: 0px; padding: 32px 0px 0px; display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 32px;">
+        <li style="display: flex; gap: 16px;"><svg width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="#0B6B69" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 4px;"><path d="M0 20C10 20 14 4 40 4"></path><path d="M0 14C9 14 13 8 40 8"></path></svg><span style="font-size: 18px; font-weight: 500;">Soluções ajustadas à realidade de cada organização</span></li>
+        <li style="display: flex; gap: 16px;"><svg width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="#0B6B69" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 4px;"><path d="M0 20C10 20 14 4 40 4"></path><path d="M0 14C9 14 13 8 40 8"></path></svg><span style="font-size: 18px; font-weight: 500;">Especialização em liderança, talento e gestão de pessoas</span></li>
+        <li style="display: flex; gap: 16px;"><svg width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="#0B6B69" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 4px;"><path d="M0 20C10 20 14 4 40 4"></path><path d="M0 14C9 14 13 8 40 8"></path></svg><span style="font-size: 18px; font-weight: 500;">Intervenções práticas, com foco em mudança e impacto no negócio</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-areas" style="background: rgb(237, 230, 216); border-radius: 40px 40px 0px 0px; padding: 104px 0px 112px;">
+      <div class="wrap" style="max-width: 1200px; margin: 0px auto; padding: 0px 48px; position: relative; z-index: 1;">
+        <p style="margin: 0px; color: rgb(11, 107, 105); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;">Soluções</p>
+        <h2 id="h-areas" style="margin: 12px 0px 48px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 48px; line-height: 1.1;">Onde Intervimos</h2>
+        <div class="cols3" style="display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 24px;">
+          <a class="card" href="../06-site/lideranca.html" style="position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 380px; padding: 32px; box-sizing: border-box; background: rgb(247, 244, 238); color: rgb(18, 41, 44); text-decoration: none; border-radius: 40px 40px 40px 24px;">
+            <svg width="70%" viewBox="0 0 200 120" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; right: -10px; top: -10px;"><path stroke="#0B6B69" d="M0 100C60 100 80 20 200 20"></path><path stroke="#0B6B69" d="M0 85C55 85 75 35 200 35"></path><path stroke="#0B6B69" d="M0 70C50 70 70 50 200 50"></path></svg>
+            <h3 style="margin: auto 0px 0px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15;">Liderança</h3>
+            <p style="margin: 12px 0px 20px; color: rgb(74, 99, 102);">Desenvolvimento aplicado de líderes e equipas, com foco na qualidade da decisão e na eficácia da execução.</p>
+            <span style="font-weight: 600;">Explorar <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="card" href="../06-site/selecao.html" style="position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 380px; padding: 32px; box-sizing: border-box; background: rgb(247, 244, 238); color: rgb(18, 41, 44); text-decoration: none; border-radius: 40px 40px 40px 24px;">
+            <svg width="70%" viewBox="0 0 200 120" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; right: -10px; top: -10px;"><path stroke="#0B6B69" d="M0 100C60 100 80 20 200 20"></path><path stroke="#0B6B69" d="M0 85C55 85 75 35 200 35"></path><path stroke="#0B6B69" d="M0 70C50 70 70 50 200 50"></path></svg>
+            <h3 style="margin: auto 0px 0px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15;">Seleção Estratégica</h3>
+            <p style="margin: 12px 0px 20px; color: rgb(74, 99, 102);">Decisões críticas de talento em funções-chave, com impacto direto no desempenho organizacional.</p>
+            <span style="font-weight: 600;">Explorar <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="card" href="../06-site/outras.html" style="position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 380px; padding: 32px; box-sizing: border-box; background: rgb(247, 244, 238); color: rgb(18, 41, 44); text-decoration: none; border-radius: 40px 40px 40px 24px;">
+            <svg width="70%" viewBox="0 0 200 120" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; right: -10px; top: -10px;"><path stroke="#0B6B69" d="M0 100C60 100 80 20 200 20"></path><path stroke="#0B6B69" d="M0 85C55 85 75 35 200 35"></path><path stroke="#0B6B69" d="M0 70C50 70 70 50 200 50"></path></svg>
+            <h3 style="margin: auto 0px 0px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15;">Outras Soluções</h3>
+            <p style="margin: 12px 0px 20px; color: rgb(74, 99, 102);">Estruturação de People &amp; Culture, HR Interim Management e projetos específicos de Talent Management.</p>
+            <span style="font-weight: 600;">Explorar <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-blanchard" style="background: rgb(237, 230, 216); padding: 0px 0px 112px;">
+      <div class="wrap split" style="max-width: 1200px; margin: 0px auto; padding: 0px 48px; position: relative; z-index: 1; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: center;">
+        <div aria-hidden="true" style="height: 300px; border-radius: 40px 200px 40px 40px; background: rgb(247, 244, 238); display: flex; align-items: center; justify-content: center;">
+          <svg width="260" height="260" viewBox="0 0 260 260" fill="none" stroke="#0B6B69" stroke-width="2"><circle cx="130" cy="130" r="30"></circle><circle cx="130" cy="130" r="66" opacity=".6"></circle><circle cx="130" cy="130" r="104" opacity=".3"></circle></svg>
+        </div>
+        <div>
+          <p style="margin: 0px; color: rgb(11, 107, 105); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;">Parceria oficial</p>
+          <h2 id="h-blanchard" style="margin: 12px 0px 20px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1.1;">Parceiro oficial Blanchard em Portugal</h2>
+          <p style="margin: 0px 0px 24px; max-width: 52ch; color: rgb(74, 99, 102);">A TurnOn é Channel Partner Blanchard. Trazemos para Portugal metodologias de liderança reconhecidas mundialmente e aplicadas em milhares de organizações.</p>
+          <a href="../06-site/abordagem.html" style="font-weight: 600;">Conhecer a nossa abordagem <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-metodo" class="wrap" style="max-width: 1200px; margin: 0px auto; padding: 112px 48px 104px; position: relative; z-index: 1;">
+      <p style="margin: 0px; color: rgb(11, 107, 105); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;">Como trabalhamos</p>
+      <h2 id="h-metodo" style="margin: 12px 0px 16px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 48px; line-height: 1.1;">Quatro passos, do diagnóstico ao impacto</h2>
+      <div aria-hidden="true" style="height: 72px;"></div>
+      <ol class="cols4" style="list-style: none; margin: 0px; padding: 0px; display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 32px;">
+        <li><svg class="passo" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#0B6B69" stroke-width="2" aria-hidden="true" style="transform-origin: 28px 28px;"><circle cx="28" cy="28" r="8"></circle></svg><h3 style="margin: 12px 0px 8px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 24px;">1. Diagnóstico</h3><p style="margin: 0px; color: rgb(74, 99, 102); font-size: 16px;">Compreendemos o contexto, os desafios e as prioridades da organização.</p></li>
+        <li><svg class="passo" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#0B6B69" stroke-width="2" aria-hidden="true" style="transform-origin: 28px 28px;"><circle cx="28" cy="28" r="8"></circle><circle cx="28" cy="28" r="16" opacity=".6"></circle></svg><h3 style="margin: 12px 0px 8px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 24px;">2. Desenho da Intervenção</h3><p style="margin: 0px; color: rgb(74, 99, 102); font-size: 16px;">Uma abordagem ajustada, com objetivos claros e plano de ação definido.</p></li>
+        <li><svg class="passo" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#0B6B69" stroke-width="2" aria-hidden="true" style="transform-origin: 28px 28px;"><circle cx="28" cy="28" r="8"></circle><circle cx="28" cy="28" r="16" opacity=".6"></circle><circle cx="28" cy="28" r="23" opacity=".4"></circle></svg><h3 style="margin: 12px 0px 8px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 24px;">3. Implementação</h3><p style="margin: 0px; color: rgb(74, 99, 102); font-size: 16px;">No terreno, com líderes, equipas e stakeholders, de forma prática.</p></li>
+        <li><svg class="passo" width="56" height="56" viewBox="0 0 56 56" fill="#0B6B69" stroke="#0B6B69" stroke-width="2" aria-hidden="true" style="transform-origin: 28px 28px;"><circle cx="28" cy="28" r="8"></circle><circle cx="28" cy="28" r="16" fill="none" opacity=".6"></circle><circle cx="28" cy="28" r="23" fill="none" opacity=".4"></circle></svg><h3 style="margin: 12px 0px 8px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 24px;">4. Acompanhamento e Avaliação</h3><p style="margin: 0px; color: rgb(74, 99, 102); font-size: 16px;">Avaliamos resultados e evidências de mudança sustentável.</p></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="h-clientes" class="wrap" style="max-width: 1200px; margin: 0px auto; padding: 0px 48px 104px; position: relative; z-index: 1;">
+      <div class="split" style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;">
+        <div>
+          <p style="margin: 0px; color: rgb(11, 107, 105); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;">Resultados reais</p>
+          <h2 id="h-clientes" style="margin: 12px 0px 32px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1.1;">Organizações que Confiam na TurnOn</h2>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 12px;">
+            <div style="height: 72px; border-radius: 16px; background: rgb(255, 255, 255); display: flex; align-items: center; justify-content: center; color: rgb(74, 99, 102); font-size: 13px;">Logótipo cliente</div>
+            <div style="height: 72px; border-radius: 16px; background: rgb(255, 255, 255); display: flex; align-items: center; justify-content: center; color: rgb(74, 99, 102); font-size: 13px;">Logótipo cliente</div>
+            <div style="height: 72px; border-radius: 16px; background: rgb(255, 255, 255); display: flex; align-items: center; justify-content: center; color: rgb(74, 99, 102); font-size: 13px;">Logótipo cliente</div>
+            <div style="height: 72px; border-radius: 16px; background: rgb(255, 255, 255); display: flex; align-items: center; justify-content: center; color: rgb(74, 99, 102); font-size: 13px;">Logótipo cliente</div>
+            <div style="height: 72px; border-radius: 16px; background: rgb(255, 255, 255); display: flex; align-items: center; justify-content: center; color: rgb(74, 99, 102); font-size: 13px;">Logótipo cliente</div>
+            <div style="height: 72px; border-radius: 16px; background: rgb(255, 255, 255); display: flex; align-items: center; justify-content: center; color: rgb(74, 99, 102); font-size: 13px;">Logótipo cliente</div>
+          </div>
+          <a href="../06-site/resultados.html" style="display: inline-block; margin-top: 24px; font-weight: 600;">Ver referências e casos <span aria-hidden="true">→</span></a>
+        </div>
+        <figure style="margin: 0px; padding: 40px; background: rgb(255, 255, 255); border-radius: 40px 40px 40px 24px;">
+          <svg width="48" height="32" viewBox="0 0 48 32" fill="none" stroke="#0B6B69" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M0 28C12 28 16 4 48 4"></path><path d="M0 20C10 20 14 10 48 10"></path></svg>
+          <blockquote style="margin: 20px 0px 24px; font-family: Fraunces, Georgia, serif; font-size: 24px; line-height: 1.4;">“Denotam uma grande preocupação em desenvolver um diagnóstico customizado, que permita a construção de planos de ação que respondam às reais necessidades do negócio.”</blockquote>
+          <figcaption style="color: rgb(74, 99, 102); font-size: 15px;"><strong style="color: rgb(18, 41, 44);">Paula Castelão</strong><br>Diretora de Gestão de Talento, The Navigator Company</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-cta" class="wrap" style="max-width: 1200px; margin: 0px auto; padding: 0px 48px 112px; position: relative; z-index: 1;">
+      <div style="position: relative; overflow: clip; padding: 72px 64px; background: rgb(10, 58, 63); color: rgb(255, 255, 255); border-radius: 40px 40px 200px;">
+        <svg class="chega" viewBox="0 0 1200 408" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="#7FD6CC" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; inset: 0px; width: 100%; height: 100%;">
+          <path pathLength="1" d="M760 -10C790 120 850 204 962 204"></path><path pathLength="1" opacity=".6" d="M770 -10C800 134 846 218 916 204"></path><path pathLength="1" opacity=".35" d="M780 -10C810 148 838 236 866 204"></path>
+          <g style="transform-origin: 1002px 204px;"><circle cx="1002" cy="204" r="40" stroke="#F7F4EE"></circle><circle cx="1002" cy="204" r="86" stroke="#F7F4EE" opacity=".6"></circle><circle cx="1002" cy="204" r="136" stroke="#F7F4EE" opacity=".3"></circle></g>
+        </svg>
+        <div style="position: relative; max-width: 620px;">
+          <h2 id="h-cta" style="margin: 0px 0px 16px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1.1;">Quer Explorar Como Podemos Apoiar a Sua Organização?</h2>
+          <p style="margin: 0px 0px 32px; color: rgb(217, 237, 234); font-size: 18px;">Uma conversa simples, sem compromisso, para compreender os seus desafios e explorar possíveis soluções.</p>
+          <a class="btn" href="../06-site/contactos.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 999px; background: rgb(247, 244, 238); color: rgb(10, 58, 63); font-weight: 600; text-decoration: none;">Marcar Conversa Exploratória <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div><footer class="tn-foot" style="background: rgb(10, 58, 63); color: rgb(217, 237, 234); font-family: Manrope, system-ui, sans-serif; font-size: 15px; line-height: 1.6; border-radius: 40px 40px 0px 0px; position: relative; overflow: hidden;">
+  <svg width="640" height="260" viewBox="0 0 640 260" fill="none" stroke="#7FD6CC" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; right: -60px; top: -20px; opacity: 0.35;">
+    <path d="M0 240C200 240 260 40 640 40"></path><path d="M0 210C190 210 250 70 640 70"></path><path d="M0 180C180 180 240 100 640 100"></path><path d="M0 150C170 150 230 130 640 130"></path>
+  </svg>
+  <div style="position: relative; max-width: 1200px; margin: 0px auto; padding: 72px 48px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px;">
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <p style="margin: 0px; font-family: Fraunces, Georgia, serif; font-size: 30px; line-height: 1.15; color: rgb(255, 255, 255);">Energize Your Development</p>
+      <p style="margin: 0px; max-width: 30ch;">Consultoria boutique em liderança, seleção estratégica e People &amp; Culture.</p>
+      <p style="margin: 0px; color: rgb(127, 214, 204); font-weight: 600; font-size: 14px;">Parceiro Oficial Blanchard em Portugal</p>
+    </div>
+    <nav aria-label="Rodapé" style="display: flex; flex-direction: column; gap: 8px;">
+      <p style="margin: 0px 0px 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(127, 214, 204);">Navegação</p>
+      <a href="../06-site/sobre.html">Sobre nós</a>
+      <a href="../06-site/solucoes.html">Soluções</a>
+      <a href="../06-site/lideranca.html">Liderança</a>
+      <a href="../06-site/selecao.html">Seleção estratégica</a>
+      <a href="../06-site/outras.html">Outras soluções</a>
+      <a href="../06-site/resultados.html">Resultados Reais</a>
+      <a href="../06-site/abordagem.html">Abordagem</a>
+    </nav>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <p style="margin: 0px 0px 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(127, 214, 204);">Contactos</p>
+      <p style="margin: 0px;">Centro Empresarial das Torres de Lisboa<br>Rua Tomás da Fonseca, Torre G, 1º andar</p>
+      <a href="tel:+351211625810">+351 21 162 58 10</a>
+      <a href="mailto:consultoria@turnonconsulting.com">consultoria@turnonconsulting.com</a>
+      <a href="mailto:recrutamento@turnonconsulting.com">recrutamento@turnonconsulting.com</a>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <p style="margin: 0px 0px 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(127, 214, 204);">Siga-nos</p>
+      <a href="https://www.linkedin.com/">LinkedIn</a>
+      <a href="https://www.instagram.com/">Instagram</a>
+      <a href="../06-site/contactos.html" style="margin-top: 12px; display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: rgb(247, 244, 238); color: rgb(10, 58, 63); font-weight: 600;">Marcar conversa <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div style="position: relative; max-width: 1200px; margin: 0px auto; padding: 20px 48px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(217, 237, 234, 0.2); font-size: 14px;">
+    <span>© Turnon Consulting · [NIF A CONFIRMAR]</span>
+    <span style="display: flex; gap: 20px; flex-wrap: wrap;"><a href="../06-site/privacidade.html">Política de Privacidade e Dados</a><a href="https://www.livroreclamacoes.pt/">Livro de Reclamações</a></span>
+  </div></footer></div></div></div>
+</body>
+</html>

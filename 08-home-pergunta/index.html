@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Pitch material for Turnon: not for search engines -->
+<meta name="robots" content="noindex, nofollow">
+<title>Turnon Consulting · protótipo · Home, variante B: A página pergunta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B6B69}a:hover{color:#0A3A3F}
+a:focus-visible{outline:3px solid #0B6B69;outline-offset:4px}
+.draw{stroke-dasharray:1;animation:draw 2s cubic-bezier(.65,0,.35,1) both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.rise{animation:rise .9s cubic-bezier(.22,.8,.24,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.btn{transition:background .35s cubic-bezier(.22,.8,.24,1),color .35s,padding .35s cubic-bezier(.22,.8,.24,1)}
+.btn-p:hover{background:#0A3A3F!important;color:#FFFFFF!important;padding-right:36px!important}
+.btn-g:hover{background:#0B6B69!important;color:#FFFFFF!important}
+.card{transition:border-radius .6s cubic-bezier(.22,.8,.24,1),transform .6s cubic-bezier(.22,.8,.24,1),background .4s,color .4s}
+.card svg{transition:transform .8s cubic-bezier(.22,.8,.24,1)}.card path{transition:stroke .4s}.card p{transition:color .4s}
+@media (hover:hover){.card:hover,.card:focus-visible{background:#0B6B69!important;color:#FFFFFF!important;border-radius:24px 40px 40px 120px!important;transform:translateY(-6px)}
+.card:hover p,.card:focus-visible p{color:#E6F4F2!important}.card:hover svg,.card:focus-visible svg{transform:translate(-14px,10px) rotate(-4deg)}.card:hover path,.card:focus-visible path{stroke:#7FD6CC}}
+.opt{transition:background .35s cubic-bezier(.22,.8,.24,1),color .35s,border-color .35s,padding .35s cubic-bezier(.22,.8,.24,1)}
+.opt:hover{border-color:#0B6B69!important;padding-left:22px!important}
+.opt:focus-visible{outline:3px solid #0B6B69;outline-offset:3px}
+.resp{animation:rise .6s cubic-bezier(.22,.8,.24,1) both}
+@media (max-width:860px){.split{grid-template-columns:1fr!important}.cols3{grid-template-columns:1fr!important}.cols4{grid-template-columns:1fr!important}.wrap{padding:0 20px!important}.h1{font-size:44px!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{margin:0}
+.tn-nav a.tn-link{transition:background .3s cubic-bezier(.22,.8,.24,1),color .3s}
+.tn-nav a.tn-link:hover{background:#EDE6D8;color:#12292C}
+.tn-nav a:focus-visible,.tn-cta:focus-visible{outline:3px solid #0B6B69;outline-offset:3px}
+.tn-cta{transition:background .35s cubic-bezier(.22,.8,.24,1),padding .35s cubic-bezier(.22,.8,.24,1)}
+.tn-cta:hover{background:#0A3A3F;padding-right:30px}
+.tn-logo path,.tn-logo circle{stroke-dasharray:1;animation:tnDraw 1.1s cubic-bezier(.65,0,.35,1) both}
+@keyframes tnDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (max-width:1240px){.tn-bar{flex-wrap:wrap;height:auto!important;padding:14px 20px!important}.tn-nav{order:3;width:100%;overflow-x:auto}.tn-cta{display:none!important}}
+@media (prefers-reduced-motion:reduce){.tn-logo path,.tn-logo circle{animation:none}.tn-cta,.tn-nav a.tn-link{transition:none}}
+body{margin:0}
+.tn-foot a{color:#D9EDEA;text-decoration:none}.tn-foot a:hover{color:#FFFFFF;text-decoration:underline}
+.tn-foot a:focus-visible{outline:3px solid #7FD6CC;outline-offset:3px}
+.proto-bar{margin:0;padding:7px 16px;background:#12292C;color:#F7F4EE;font:500 13px/1.4 Manrope,system-ui,sans-serif;text-align:center}
+.br{display:flex;flex-direction:column;align-items:flex-start}.br[hidden]{display:none}
+</style>
+</head>
+<body>
+<p class="proto-bar" role="note">Protótipo de design para avaliação. Não é o site oficial; o logótipo e alguns conteúdos são provisórios.</p>
+<div><div style="font-family: Manrope, system-ui, sans-serif; background: rgb(247, 244, 238); color: rgb(18, 41, 44); font-size: 17px; line-height: 1.65;">
+  <div><header style="position: sticky; top: 0px; z-index: 10; background: rgba(247, 244, 238, 0.92); backdrop-filter: blur(10px); font-family: Manrope, system-ui, sans-serif; color: rgb(18, 41, 44); border-bottom: 1px solid rgba(18, 41, 44, 0.08);">
+  <div class="tn-bar" style="max-width: 1200px; margin: 0px auto; padding: 0px 48px; height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+    <a href="./" aria-label="Turnon Consulting, página inicial" style="display: flex; align-items: center; gap: 12px; color: rgb(18, 41, 44); text-decoration: none; font-family: Fraunces, Georgia, serif; font-size: 19px; font-weight: 500; white-space: nowrap;">
+      <svg class="tn-logo" width="56" height="38" viewBox="0 0 56 38" fill="none" stroke="#0B6B69" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="overflow: visible;">
+        <path pathLength="1" d="M0 33C14 33 18 7 34 7"></path>
+        <path pathLength="1" d="M0 28C13 28 17 12 32 12" style="animation-delay: 0.09s;"></path>
+        <path pathLength="1" d="M0 23C11 23 15 17 30 17" style="animation-delay: 0.18s;"></path>
+        <circle pathLength="1" cx="42" cy="19" r="4" style="animation-delay: 0.36s;"></circle>
+        <circle pathLength="1" cx="42" cy="19" r="9" style="animation-delay: 0.45s;"></circle>
+      </svg>
+      <span>Turnon Consulting</span>
+    </a>
+    <nav class="tn-nav" aria-label="Principal">
+      <ul style="display: flex; gap: 4px; list-style: none; margin: 0px; padding: 0px;">
+        
+          <li><a class="tn-link" href="./" aria-current="page" style="display: block; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; background: rgb(237, 230, 216); color: rgb(11, 107, 105);"><span class="sc-interp">Home</span></a></li>
+        
+          <li><a class="tn-link" href="../06-site/sobre.html" style="display: block; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; color: rgb(74, 99, 102);"><span class="sc-interp">Sobre nós</span></a></li>
+        
+          <li><a class="tn-link" href="../06-site/solucoes.html" style="display: block; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; color: rgb(74, 99, 102);"><span class="sc-interp">Soluções</span></a></li>
+        
+          <li><a class="tn-link" href="../06-site/resultados.html" style="display: block; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; color: rgb(74, 99, 102);"><span class="sc-interp">Resultados Reais</span></a></li>
+        
+          <li><a class="tn-link" href="../06-site/abordagem.html" style="display: block; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; color: rgb(74, 99, 102);"><span class="sc-interp">Abordagem</span></a></li>
+        
+          <li><a class="tn-link" href="../06-site/contactos.html" style="display: block; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; color: rgb(74, 99, 102);"><span class="sc-interp">Contactos</span></a></li>
+        
+      </ul>
+    </nav>
+    <a class="tn-cta" href="../06-site/contactos.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: rgb(11, 107, 105); color: rgb(255, 255, 255); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap;">Iniciar Conversa <span aria-hidden="true">→</span></a>
+  </div></header></div>
+  <main id="main">
+
+    <section aria-labelledby="h-hero" class="wrap split" style="max-width: 1200px; margin: 0 auto; padding: 56px 48px 112px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: center">
+      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+        <p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px 8px 10px; border: 1px solid rgba(11,107,105,0.35); border-radius: 999px; background: rgba(255,255,255,0.6); color: #0B6B69; font-size: 14px; font-weight: 600"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: #0B6B69; display: inline-flex; align-items: center; justify-content: center"><span style="width: 6px; height: 6px; border-radius: 50%; border: 2px solid #F7F4EE"></span></span>Parceiro Oficial Blanchard em Portugal</p>
+        <h1 id="h-hero" class="h1" style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 72px; line-height: 1.04; letter-spacing: -0.02em">Energize Your <span style="color: #0B6B69">Development</span></h1>
+        <div role="group" aria-labelledby="q-dev" style="width: 100%; display: flex; flex-direction: column; gap: 10px">
+          <p id="q-dev" style="margin: 4px 0 2px; font-size: 20px; color: #4A6366">O que quer desenvolver?</p>
+          <button type="button" class="opt" aria-pressed="false" data-pick="lid" style="display: flex; align-items: center; gap: 14px; width: 100%; box-sizing: border-box; min-height: 56px; padding: 12px 18px; border-radius: 999px; font-family: Manrope, system-ui, sans-serif; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; border: 1.5px solid rgba(18,41,44,0.2); background: rgba(255,255,255,0.6); color: #12292C;"><span aria-hidden="true" style="flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #0B6B69; background: transparent;"></span>Desenvolver liderança com impacto na execução</button>
+          <button type="button" class="opt" aria-pressed="false" data-pick="sel" style="display: flex; align-items: center; gap: 14px; width: 100%; box-sizing: border-box; min-height: 56px; padding: 12px 18px; border-radius: 999px; font-family: Manrope, system-ui, sans-serif; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; border: 1.5px solid rgba(18,41,44,0.2); background: rgba(255,255,255,0.6); color: #12292C;"><span aria-hidden="true" style="flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #0B6B69; background: transparent;"></span>Decidir melhor sobre talento crítico</button>
+          <button type="button" class="opt" aria-pressed="false" data-pick="out" style="display: flex; align-items: center; gap: 14px; width: 100%; box-sizing: border-box; min-height: 56px; padding: 12px 18px; border-radius: 999px; font-family: Manrope, system-ui, sans-serif; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; border: 1.5px solid rgba(18,41,44,0.2); background: rgba(255,255,255,0.6); color: #12292C;"><span aria-hidden="true" style="flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #0B6B69; background: transparent;"></span>Reforçar a gestão de pessoas e os processos de RH</button>
+        </div>
+        <div aria-live="polite" style="min-height: 196px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+          <div class="br" data-when="none" style="gap: 20px">
+            <p style="margin: 0; max-width: 46ch; color: #4A6366">Desbloqueamos o desenvolvimento, promovemos a eficácia da liderança e sustentamos decisões críticas de talento.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px">
+              <a class="btn btn-p" href="../06-site/contactos.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 999px; background: #0B6B69; color: #FFFFFF; font-weight: 600; text-decoration: none; border: 1.5px solid #0B6B69">Iniciar Conversa <span aria-hidden="true">→</span></a>
+              <a class="btn btn-g" href="../06-site/solucoes.html" style="display: inline-flex; align-items: center; padding: 16px 28px; border-radius: 999px; color: #0B6B69; font-weight: 600; text-decoration: none; border: 1.5px solid #0B6B69">Conhecer Soluções</a>
+            </div>
+          </div>
+          <div class="br" data-when="lid" style="gap: 20px" hidden>
+            <p class="resp" style="margin: 0; max-width: 46ch; color: #4A6366">A área de Liderança é indicada quando a organização precisa de preparar líderes, fortalecer equipas, melhorar a comunicação, aumentar autonomia ou apoiar processos de mudança.</p>
+            <div class="resp" style="display: flex; flex-wrap: wrap; gap: 14px">
+              <a class="btn btn-p" href="../06-site/lideranca.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 999px; background: #0B6B69; color: #FFFFFF; font-weight: 600; text-decoration: none; border: 1.5px solid #0B6B69">Explorar Liderança <span aria-hidden="true">→</span></a>
+              <a class="btn btn-g" href="../06-site/contactos.html" style="display: inline-flex; align-items: center; padding: 16px 28px; border-radius: 999px; color: #0B6B69; font-weight: 600; text-decoration: none; border: 1.5px solid #0B6B69">Iniciar Conversa</a>
+            </div>
+          </div>
+          <div class="br" data-when="sel" style="gap: 20px" hidden>
+            <p class="resp" style="margin: 0; max-width: 46ch; color: #4A6366">A área de Seleção Estratégica responde a momentos em que é essencial identificar, avaliar e integrar pessoas certas para funções-chave, reduzindo risco e aumentando a qualidade da decisão.</p>
+            <div class="resp" style="display: flex; flex-wrap: wrap; gap: 14px">
+              <a class="btn btn-p" href="../06-site/selecao.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 999px; background: #0B6B69; color: #FFFFFF; font-weight: 600; text-decoration: none; border: 1.5px solid #0B6B69">Explorar Seleção Estratégica <span aria-hidden="true">→</span></a>
+              <a class="btn btn-g" href="../06-site/contactos.html" style="display: inline-flex; align-items: center; padding: 16px 28px; border-radius: 999px; color: #0B6B69; font-weight: 600; text-decoration: none; border: 1.5px solid #0B6B69">Iniciar Conversa</a>
+            </div>
+          </div>
+          <div class="br" data-when="out" style="gap: 20px" hidden>
+            <p class="resp" style="margin: 0; max-width: 46ch; color: #4A6366">As Outras Soluções apoiam organizações que precisam de estruturar áreas de People &amp; Culture, implementar processos de gestão de desempenho, realizar diagnósticos ou assegurar apoio temporário especializado.</p>
+            <div class="resp" style="display: flex; flex-wrap: wrap; gap: 14px">
+              <a class="btn btn-p" href="../06-site/outras.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 999px; background: #0B6B69; color: #FFFFFF; font-weight: 600; text-decoration: none; border: 1.5px solid #0B6B69">Explorar Outras Soluções <span aria-hidden="true">→</span></a>
+              <a class="btn btn-g" href="../06-site/contactos.html" style="display: inline-flex; align-items: center; padding: 16px 28px; border-radius: 999px; color: #0B6B69; font-weight: 600; text-decoration: none; border: 1.5px solid #0B6B69">Iniciar Conversa</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position: relative; height: 620px; border-radius: 40px 40px 200px 40px; background: #0A3A3F; overflow: hidden; color: #FFFFFF">
+        <svg viewBox="0 0 520 620" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+          <g stroke="#7FD6CC" stroke-width="3" data-lines style="transform-origin: 260px 300px; transition: transform .9s cubic-bezier(.22,.8,.24,1); transform: none">
+            <path class="draw" pathLength="1" style="animation-delay: .5s" d="M-40 470C170 470 200 110 420 110S600 60 600 60"></path>
+            <path class="draw" pathLength="1" style="animation-delay: .59s" d="M-40 430C160 430 190 140 410 140S600 100 600 100"></path>
+            <path class="draw" pathLength="1" style="animation-delay: .68s" d="M-40 390C150 390 180 170 400 170S600 140 600 140"></path>
+            <path class="draw" pathLength="1" style="animation-delay: .77s" d="M-40 350C140 350 170 200 390 200S600 180 600 180"></path>
+            <path class="draw" pathLength="1" style="animation-delay: .86s" d="M-40 310C130 310 160 230 380 230S600 220 600 220"></path>
+          </g>
+          <g class="rise" style="animation-delay: 1.6s">
+            <circle cx="310" cy="250" r="40" data-ring="lid" data-base="1" style="transition: stroke .5s, stroke-width .5s, opacity .5s; stroke: #F7F4EE; stroke-width: 2; opacity: 1;"></circle><circle cx="310" cy="250" r="86" data-ring="sel" data-base="0.6" style="transition: stroke .5s, stroke-width .5s, opacity .5s; stroke: #F7F4EE; stroke-width: 2; opacity: 0.6;"></circle><circle cx="310" cy="250" r="136" data-ring="out" data-base="0.3" style="transition: stroke .5s, stroke-width .5s, opacity .5s; stroke: #F7F4EE; stroke-width: 2; opacity: 0.3;"></circle>
+          </g>
+        </svg>
+        <div style="position: absolute; left: 36px; right: 120px; bottom: 36px; display: flex; flex-direction: column; gap: 10px">
+          <div class="br" data-when="none" style="gap: 10px">
+            <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #7FD6CC">Três áreas, um sistema</p>
+            <p style="margin: 0; color: #D9EDEA; font-size: 16px">Liderança, Seleção Estratégica e Outras Soluções.</p>
+          </div>
+          <div class="br" data-when="lid" style="gap: 10px" hidden>
+            <p class="resp" style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #7FD6CC">Liderança &amp; Desenvolvimento · inclui</p>
+            <p class="resp" style="margin: 0; color: #FFFFFF; font-size: 16px">Desenvolvimento de Liderança · Coaching Executivo · SLII® / Blanchard · Programas à Medida · Desenvolvimento de Equipas</p>
+          </div>
+          <div class="br" data-when="sel" style="gap: 10px" hidden>
+            <p class="resp" style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #7FD6CC">Seleção Estratégica · inclui</p>
+            <p class="resp" style="margin: 0; color: #FFFFFF; font-size: 16px">Recrutamento de Liderança · Seleção de Perfis Críticos · Assessment Comportamental · Integração Estruturada</p>
+          </div>
+          <div class="br" data-when="out" style="gap: 10px" hidden>
+            <p class="resp" style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #7FD6CC">Outras Soluções · inclui</p>
+            <p class="resp" style="margin: 0; color: #FFFFFF; font-size: 16px">HR Interim Management · Estruturação de People &amp; Culture · Gestão de Desempenho · Projetos de Talent Management</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="O que nos distingue" class="wrap" style="max-width: 1200px; margin: 0px auto; padding: 0px 48px 104px;">
+      <ul class="cols3" style="list-style: none; margin: 0px; padding: 32px 0px 0px; border-top: 1px solid rgba(18, 41, 44, 0.12); display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 32px;">
+        <li style="display: flex; gap: 16px;"><svg width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="#0B6B69" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 4px;"><path d="M0 20C10 20 14 4 40 4"></path><path d="M0 14C9 14 13 8 40 8"></path></svg><span style="font-size: 18px; font-weight: 500;">Soluções ajustadas à realidade de cada organização</span></li>
+        <li style="display: flex; gap: 16px;"><svg width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="#0B6B69" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 4px;"><path d="M0 20C10 20 14 4 40 4"></path><path d="M0 14C9 14 13 8 40 8"></path></svg><span style="font-size: 18px; font-weight: 500;">Especialização em liderança, talento e gestão de pessoas</span></li>
+        <li style="display: flex; gap: 16px;"><svg width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="#0B6B69" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 4px;"><path d="M0 20C10 20 14 4 40 4"></path><path d="M0 14C9 14 13 8 40 8"></path></svg><span style="font-size: 18px; font-weight: 500;">Intervenções práticas, com foco em mudança e impacto no negócio</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-areas" style="background: rgb(237, 230, 216); border-radius: 40px 40px 0px 0px; padding: 104px 0px 112px;">
+      <div class="wrap" style="max-width: 1200px; margin: 0px auto; padding: 0px 48px;">
+        <p style="margin: 0px; color: rgb(11, 107, 105); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;">Soluções</p>
+        <h2 id="h-areas" style="margin: 12px 0px 48px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 48px; line-height: 1.1;">Onde Intervimos</h2>
+        <div class="cols3" style="display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 24px;">
+          <a class="card" data-card="lid" href="../06-site/lideranca.html" style="position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 380px; padding: 32px; box-sizing: border-box; background: rgb(247, 244, 238); color: rgb(18, 41, 44); text-decoration: none; border-radius: 40px 40px 40px 24px;">
+            <svg width="70%" viewBox="0 0 200 120" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; right: -10px; top: -10px;"><path stroke="#0B6B69" d="M0 100C60 100 80 20 200 20"></path><path stroke="#0B6B69" d="M0 85C55 85 75 35 200 35"></path><path stroke="#0B6B69" d="M0 70C50 70 70 50 200 50"></path></svg>
+            <h3 style="margin: auto 0px 0px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15;">Liderança</h3>
+            <p style="margin: 12px 0px 20px; color: rgb(74, 99, 102);">Desenvolvimento aplicado de líderes e equipas, com foco na qualidade da decisão e na eficácia da execução.</p>
+            <span style="font-weight: 600;">Explorar <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="card" data-card="sel" href="../06-site/selecao.html" style="position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 380px; padding: 32px; box-sizing: border-box; background: rgb(247, 244, 238); color: rgb(18, 41, 44); text-decoration: none; border-radius: 40px 40px 40px 24px;">
+            <svg width="70%" viewBox="0 0 200 120" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; right: -10px; top: -10px;"><path stroke="#0B6B69" d="M0 100C60 100 80 20 200 20"></path><path stroke="#0B6B69" d="M0 85C55 85 75 35 200 35"></path><path stroke="#0B6B69" d="M0 70C50 70 70 50 200 50"></path></svg>
+            <h3 style="margin: auto 0px 0px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15;">Seleção Estratégica</h3>
+            <p style="margin: 12px 0px 20px; color: rgb(74, 99, 102);">Decisões críticas de talento em funções-chave, com impacto direto no desempenho organizacional.</p>
+            <span style="font-weight: 600;">Explorar <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="card" data-card="out" href="../06-site/outras.html" style="position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 380px; padding: 32px; box-sizing: border-box; background: rgb(247, 244, 238); color: rgb(18, 41, 44); text-decoration: none; border-radius: 40px 40px 40px 24px;">
+            <svg width="70%" viewBox="0 0 200 120" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; right: -10px; top: -10px;"><path stroke="#0B6B69" d="M0 100C60 100 80 20 200 20"></path><path stroke="#0B6B69" d="M0 85C55 85 75 35 200 35"></path><path stroke="#0B6B69" d="M0 70C50 70 70 50 200 50"></path></svg>
+            <h3 style="margin: auto 0px 0px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15;">Outras Soluções</h3>
+            <p style="margin: 12px 0px 20px; color: rgb(74, 99, 102);">Estruturação de People &amp; Culture, HR Interim Management e projetos específicos de Talent Management.</p>
+            <span style="font-weight: 600;">Explorar <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-blanchard" style="background: rgb(237, 230, 216); padding: 0px 0px 112px;">
+      <div class="wrap split" style="max-width: 1200px; margin: 0px auto; padding: 0px 48px; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: center;">
+        <div aria-hidden="true" style="height: 300px; border-radius: 40px 200px 40px 40px; background: rgb(247, 244, 238); display: flex; align-items: center; justify-content: center;">
+          <svg width="260" height="260" viewBox="0 0 260 260" fill="none" stroke="#0B6B69" stroke-width="2"><circle cx="130" cy="130" r="30"></circle><circle cx="130" cy="130" r="66" opacity=".6"></circle><circle cx="130" cy="130" r="104" opacity=".3"></circle></svg>
+        </div>
+        <div>
+          <p style="margin: 0px; color: rgb(11, 107, 105); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;">Parceria oficial</p>
+          <h2 id="h-blanchard" style="margin: 12px 0px 20px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1.1;">Parceiro oficial Blanchard em Portugal</h2>
+          <p style="margin: 0px 0px 24px; max-width: 52ch; color: rgb(74, 99, 102);">A TurnOn é Channel Partner Blanchard. Trazemos para Portugal metodologias de liderança reconhecidas mundialmente e aplicadas em milhares de organizações.</p>
+          <a href="../06-site/abordagem.html" style="font-weight: 600;">Conhecer a nossa abordagem <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-metodo" class="wrap" style="max-width: 1200px; margin: 0px auto; padding: 112px 48px 104px;">
+      <p style="margin: 0px; color: rgb(11, 107, 105); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;">Como trabalhamos</p>
+      <h2 id="h-metodo" style="margin: 12px 0px 16px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 48px; line-height: 1.1;">Quatro passos, do diagnóstico ao impacto</h2>
+      <svg width="100%" height="40" viewBox="0 0 1100 40" preserveAspectRatio="none" fill="none" stroke="#0B6B69" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display: block; margin: 24px 0px 8px;"><path class="draw" pathLength="1" d="M0 30C300 30 400 10 1100 10" style="animation-delay: 0.3s;"></path></svg>
+      <ol class="cols4" style="list-style: none; margin: 0px; padding: 0px; display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 32px;">
+        <li><svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#0B6B69" stroke-width="2" aria-hidden="true"><circle cx="28" cy="28" r="8"></circle></svg><h3 style="margin: 12px 0px 8px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 24px;">1. Diagnóstico</h3><p style="margin: 0px; color: rgb(74, 99, 102); font-size: 16px;">Compreendemos o contexto, os desafios e as prioridades da organização.</p></li>
+        <li><svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#0B6B69" stroke-width="2" aria-hidden="true"><circle cx="28" cy="28" r="8"></circle><circle cx="28" cy="28" r="16" opacity=".6"></circle></svg><h3 style="margin: 12px 0px 8px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 24px;">2. Desenho da Intervenção</h3><p style="margin: 0px; color: rgb(74, 99, 102); font-size: 16px;">Uma abordagem ajustada, com objetivos claros e plano de ação definido.</p></li>
+        <li><svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#0B6B69" stroke-width="2" aria-hidden="true"><circle cx="28" cy="28" r="8"></circle><circle cx="28" cy="28" r="16" opacity=".6"></circle><circle cx="28" cy="28" r="23" opacity=".4"></circle></svg><h3 style="margin: 12px 0px 8px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 24px;">3. Implementação</h3><p style="margin: 0px; color: rgb(74, 99, 102); font-size: 16px;">No terreno, com líderes, equipas e stakeholders, de forma prática.</p></li>
+        <li><svg width="56" height="56" viewBox="0 0 56 56" fill="#0B6B69" stroke="#0B6B69" stroke-width="2" aria-hidden="true"><circle cx="28" cy="28" r="8"></circle><circle cx="28" cy="28" r="16" fill="none" opacity=".6"></circle><circle cx="28" cy="28" r="23" fill="none" opacity=".4"></circle></svg><h3 style="margin: 12px 0px 8px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 24px;">4. Acompanhamento e Avaliação</h3><p style="margin: 0px; color: rgb(74, 99, 102); font-size: 16px;">Avaliamos resultados e evidências de mudança sustentável.</p></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="h-clientes" class="wrap" style="max-width: 1200px; margin: 0px auto; padding: 0px 48px 104px;">
+      <div class="split" style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;">
+        <div>
+          <p style="margin: 0px; color: rgb(11, 107, 105); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;">Resultados reais</p>
+          <h2 id="h-clientes" style="margin: 12px 0px 32px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1.1;">Organizações que Confiam na TurnOn</h2>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 12px;">
+            <div style="height: 72px; border-radius: 16px; background: rgb(255, 255, 255); display: flex; align-items: center; justify-content: center; color: rgb(74, 99, 102); font-size: 13px;">Logótipo cliente</div>
+            <div style="height: 72px; border-radius: 16px; background: rgb(255, 255, 255); display: flex; align-items: center; justify-content: center; color: rgb(74, 99, 102); font-size: 13px;">Logótipo cliente</div>
+            <div style="height: 72px; border-radius: 16px; background: rgb(255, 255, 255); display: flex; align-items: center; justify-content: center; color: rgb(74, 99, 102); font-size: 13px;">Logótipo cliente</div>
+            <div style="height: 72px; border-radius: 16px; background: rgb(255, 255, 255); display: flex; align-items: center; justify-content: center; color: rgb(74, 99, 102); font-size: 13px;">Logótipo cliente</div>
+            <div style="height: 72px; border-radius: 16px; background: rgb(255, 255, 255); display: flex; align-items: center; justify-content: center; color: rgb(74, 99, 102); font-size: 13px;">Logótipo cliente</div>
+            <div style="height: 72px; border-radius: 16px; background: rgb(255, 255, 255); display: flex; align-items: center; justify-content: center; color: rgb(74, 99, 102); font-size: 13px;">Logótipo cliente</div>
+          </div>
+          <a href="../06-site/resultados.html" style="display: inline-block; margin-top: 24px; font-weight: 600;">Ver referências e casos <span aria-hidden="true">→</span></a>
+        </div>
+        <figure style="margin: 0px; padding: 40px; background: rgb(255, 255, 255); border-radius: 40px 40px 40px 24px;">
+          <svg width="48" height="32" viewBox="0 0 48 32" fill="none" stroke="#0B6B69" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M0 28C12 28 16 4 48 4"></path><path d="M0 20C10 20 14 10 48 10"></path></svg>
+          <blockquote style="margin: 20px 0px 24px; font-family: Fraunces, Georgia, serif; font-size: 24px; line-height: 1.4;">“Denotam uma grande preocupação em desenvolver um diagnóstico customizado, que permita a construção de planos de ação que respondam às reais necessidades do negócio.”</blockquote>
+          <figcaption style="color: rgb(74, 99, 102); font-size: 15px;"><strong style="color: rgb(18, 41, 44);">Paula Castelão</strong><br>Diretora de Gestão de Talento, The Navigator Company</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-cta" class="wrap" style="max-width: 1200px; margin: 0px auto; padding: 0px 48px 112px;">
+      <div style="position: relative; overflow: hidden; padding: 72px 64px; background: rgb(10, 58, 63); color: rgb(255, 255, 255); border-radius: 40px 40px 200px;">
+        <svg width="560" height="240" viewBox="0 0 560 240" fill="none" stroke="#7FD6CC" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; right: -40px; bottom: -20px; opacity: 0.55;"><path d="M0 220C200 220 240 40 560 40"></path><path d="M0 190C190 190 230 70 560 70"></path><path d="M0 160C180 160 220 100 560 100"></path></svg>
+        <div style="position: relative; max-width: 620px;">
+          <h2 id="h-cta" style="margin: 0px 0px 16px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1.1;">Quer Explorar Como Podemos Apoiar a Sua Organização?</h2>
+          <p style="margin: 0px 0px 32px; color: rgb(217, 237, 234); font-size: 18px;">Uma conversa simples, sem compromisso, para compreender os seus desafios e explorar possíveis soluções.</p>
+          <a class="btn" href="../06-site/contactos.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 999px; background: rgb(247, 244, 238); color: rgb(10, 58, 63); font-weight: 600; text-decoration: none;">Marcar Conversa Exploratória <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div><footer class="tn-foot" style="background: rgb(10, 58, 63); color: rgb(217, 237, 234); font-family: Manrope, system-ui, sans-serif; font-size: 15px; line-height: 1.6; border-radius: 40px 40px 0px 0px; position: relative; overflow: hidden;">
+  <svg width="640" height="260" viewBox="0 0 640 260" fill="none" stroke="#7FD6CC" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; right: -60px; top: -20px; opacity: 0.35;">
+    <path d="M0 240C200 240 260 40 640 40"></path><path d="M0 210C190 210 250 70 640 70"></path><path d="M0 180C180 180 240 100 640 100"></path><path d="M0 150C170 150 230 130 640 130"></path>
+  </svg>
+  <div style="position: relative; max-width: 1200px; margin: 0px auto; padding: 72px 48px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px;">
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <p style="margin: 0px; font-family: Fraunces, Georgia, serif; font-size: 30px; line-height: 1.15; color: rgb(255, 255, 255);">Energize Your Development</p>
+      <p style="margin: 0px; max-width: 30ch;">Consultoria boutique em liderança, seleção estratégica e People &amp; Culture.</p>
+      <p style="margin: 0px; color: rgb(127, 214, 204); font-weight: 600; font-size: 14px;">Parceiro Oficial Blanchard em Portugal</p>
+    </div>
+    <nav aria-label="Rodapé" style="display: flex; flex-direction: column; gap: 8px;">
+      <p style="margin: 0px 0px 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(127, 214, 204);">Navegação</p>
+      <a href="../06-site/sobre.html">Sobre nós</a>
+      <a href="../06-site/solucoes.html">Soluções</a>
+      <a href="../06-site/lideranca.html">Liderança</a>
+      <a href="../06-site/selecao.html">Seleção estratégica</a>
+      <a href="../06-site/outras.html">Outras soluções</a>
+      <a href="../06-site/resultados.html">Resultados Reais</a>
+      <a href="../06-site/abordagem.html">Abordagem</a>
+    </nav>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <p style="margin: 0px 0px 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(127, 214, 204);">Contactos</p>
+      <p style="margin: 0px;">Centro Empresarial das Torres de Lisboa<br>Rua Tomás da Fonseca, Torre G, 1º andar</p>
+      <a href="tel:+351211625810">+351 21 162 58 10</a>
+      <a href="mailto:consultoria@turnonconsulting.com">consultoria@turnonconsulting.com</a>
+      <a href="mailto:recrutamento@turnonconsulting.com">recrutamento@turnonconsulting.com</a>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <p style="margin: 0px 0px 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(127, 214, 204);">Siga-nos</p>
+      <a href="https://www.linkedin.com/">LinkedIn</a>
+      <a href="https://www.instagram.com/">Instagram</a>
+      <a href="../06-site/contactos.html" style="margin-top: 12px; display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: rgb(247, 244, 238); color: rgb(10, 58, 63); font-weight: 600;">Marcar conversa <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div style="position: relative; max-width: 1200px; margin: 0px auto; padding: 20px 48px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(217, 237, 234, 0.2); font-size: 14px;">
+    <span>© Turnon Consulting · [NIF A CONFIRMAR]</span>
+    <span style="display: flex; gap: 20px; flex-wrap: wrap;"><a href="../06-site/privacidade.html">Política de Privacidade e Dados</a><a href="https://www.livroreclamacoes.pt/">Livro de Reclamações</a></span>
+  </div></footer></div></div></div>
+<script>
+// One click tells the page which of the three areas the visitor cares about; the hero answers with that area's own copy.
+(function () {
+  var sel = null;
+  var lean = { lid: 'translate(0px, 26px) rotate(3deg)', sel: 'translate(0px, 0px) rotate(0deg)', out: 'translate(0px, -22px) rotate(-3deg)' };
+  var each = function (q, fn) { Array.prototype.forEach.call(document.querySelectorAll(q), fn); };
+  function show() {
+    each('[data-when]', function (el) { el.hidden = el.getAttribute('data-when') !== (sel || 'none'); });
+    each('[data-pick]', function (b) {
+      var on = b.getAttribute('data-pick') === sel, dot = b.querySelector('span');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.style.borderColor = on ? '#0B6B69' : 'rgba(18,41,44,0.2)';
+      b.style.background = on ? '#0B6B69' : 'rgba(255,255,255,0.6)';
+      b.style.color = on ? '#FFFFFF' : '#12292C';
+      dot.style.borderColor = on ? '#7FD6CC' : '#0B6B69';
+      dot.style.background = on ? '#7FD6CC' : 'transparent';
+    });
+    each('[data-ring]', function (r) {
+      var on = r.getAttribute('data-ring') === sel;
+      r.style.stroke = on ? '#7FD6CC' : '#F7F4EE';
+      r.style.strokeWidth = on ? '5' : '2';
+      r.style.opacity = on ? '1' : (sel ? '0.22' : r.getAttribute('data-base'));
+    });
+    each('[data-lines]', function (g) { g.style.transform = sel ? lean[sel] : 'none'; });
+    each('[data-card]', function (c) {
+      var on = c.getAttribute('data-card') === sel;
+      c.style.outline = on ? '3px solid #0B6B69' : '';
+      c.style.outlineOffset = on ? '5px' : '';
+    });
+  }
+  each('[data-pick]', function (b) {
+    b.addEventListener('click', function () { var k = b.getAttribute('data-pick'); sel = sel === k ? null : k; show(); });
+  });
+})();
+</script>
+</body>
+</html>
