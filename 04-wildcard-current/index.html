@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turnon Consulting · exploração 04</title>
+<!-- Exploration 04: "Energy as a current". Logo is a STAND-IN, not the real file. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B1F24; --paper:#F6F4EF; --teal:#0A6B73; --tide:#3FD0C9; --mist:#E3EFEE; --muted:#5A6B6F; --ember:#B8431F;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1); --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 clamp(16px,1.1vw,18px)/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px;box-shadow:0 0 0 6px var(--tide)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:99px;z-index:20}
+.skip:focus{left:8px}
+
+/* The current: fixed behind all content, never intercepts input */
+#current{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#current path{fill:none;stroke:var(--teal);stroke-linecap:round;stroke-linejoin:round}
+header,main,footer{position:relative;z-index:1}
+
+/* Nav */
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px var(--pad);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font:500 1.15rem var(--serif)}
+.brand svg{width:44px;height:44px}
+nav ul{list-style:none;padding:0;display:flex;gap:clamp(14px,2.4vw,34px);flex-wrap:wrap}
+nav a{position:relative;display:inline-block;padding:8px 2px;font-weight:500;font-size:.95rem}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+nav a:hover::after,nav a[aria-current]::after,nav a:focus-visible::after{transform:scaleX(1)}
+
+/* Logo stroke draw on load: 1.4s, stagger 120ms. Means: the brand starts moving, then settles. */
+.logo-draw{stroke:var(--teal);fill:none;stroke-width:2.2;stroke-linecap:round}
+.logo-draw.dot{stroke:var(--ink)}
+.logo-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s var(--ease) forwards;animation-delay:calc(var(--i)*120ms)}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* Hero */
+.hero{min-height:calc(100vh - 90px);display:grid;align-content:center;padding:clamp(32px,8vh,96px) var(--pad);max-width:1280px;margin:0 auto}
+.hero-logo{width:clamp(120px,16vw,200px);margin-bottom:28px}
+.badge{display:inline-flex;align-items:center;gap:10px;align-self:start;justify-self:start;background:var(--mist);color:var(--ink);border:1px solid rgba(10,107,115,.35);border-radius:99px;padding:6px 16px 6px 12px;font-size:.85rem;font-weight:500;margin-bottom:24px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+h1{font:400 clamp(2.8rem,8vw,6.4rem)/1.02 var(--serif);letter-spacing:-.02em;max-width:11ch}
+h1 em{font-style:italic;color:var(--teal)}
+.lead{max-width:36ch;margin:28px 0 36px;font-size:clamp(1.05rem,1.5vw,1.3rem);color:var(--ink);background:rgba(246,244,239,.8)}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:99px;font-weight:600;font-size:1rem;border:2px solid var(--teal);overflow:hidden;transition:color .3s var(--ease),transform .3s var(--ease)}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.ghost{color:var(--teal);background:transparent}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateX(-101%);transition:transform .45s var(--ease);z-index:-1}
+.btn{z-index:0;isolation:isolate}
+.btn.primary:hover::before{transform:none}
+.btn.ghost:hover{color:#fff}.btn.ghost:hover::before{transform:none;background:var(--teal)}
+.btn.primary:hover{border-color:var(--ink)}
+.btn span{transition:transform .3s var(--ease)}.btn:hover span{transform:translateX(5px)}
+
+/* Stops rail: sections as stops along the current */
+.rail{position:fixed;right:clamp(10px,2vw,28px);top:50%;transform:translateY(-50%);z-index:5;list-style:none;padding:0;display:grid;gap:22px}
+.rail a{display:flex;align-items:center;gap:10px;justify-content:flex-end;font-size:.78rem;font-weight:600;color:var(--muted)}
+.rail a b{width:14px;height:14px;border-radius:50%;border:2px solid var(--teal);background:var(--paper);transition:background .3s var(--ease),transform .3s var(--ease)}
+.rail a[aria-current="true"]{color:var(--ink)}.rail a[aria-current="true"] b{background:var(--teal);transform:scale(1.25)}
+.rail a span{opacity:0;transform:translateX(6px);transition:.3s var(--ease)}
+.rail a:hover span,.rail a:focus-visible span,.rail a[aria-current="true"] span{opacity:1;transform:none}
+
+/* Onde Intervimos */
+.solutions{background:linear-gradient(var(--paper) 0,rgba(246,244,239,.0) 100%);padding:clamp(56px,10vh,120px) var(--pad) 120px;max-width:1280px;margin:0 auto}
+h2{font:400 clamp(2rem,4.5vw,3.4rem)/1.1 var(--serif);letter-spacing:-.01em;margin-bottom:48px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.card{position:relative;display:block;background:#fff;border:1px solid rgba(11,31,36,.12);border-radius:28px 28px 28px 80px;padding:36px 32px 40px;overflow:hidden;transition:transform .5s var(--ease),border-color .4s,box-shadow .5s var(--ease)}
+.card svg{width:100%;height:46px;margin-bottom:22px;display:block;overflow:visible}
+.card svg path{fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-dasharray:6 10;animation:flow 6s linear infinite}
+.card svg path:nth-child(2){opacity:.65}.card svg path:nth-child(3){opacity:.35}
+@keyframes flow{to{stroke-dashoffset:-64}}
+.card h3{font:500 1.5rem/1.2 var(--serif);margin-bottom:12px}
+.card p{color:var(--ink);max-width:34ch}
+.card:hover,.card:focus-visible{transform:translateY(-6px);border-color:var(--teal);box-shadow:0 24px 48px -28px rgba(10,107,115,.5)}
+.card:hover svg path,.card:focus-visible svg path{stroke-dasharray:none;animation:none;stroke-width:2.4;transition:stroke-dasharray .5s}
+.card:hover svg path:nth-child(2){transform:translateY(3px)}.card:hover svg path:nth-child(3){transform:translateY(6px)}
+.card svg path{transition:transform .5s var(--ease)}
+footer{padding:40px var(--pad);color:var(--muted);font-size:.85rem;border-top:1px solid rgba(11,31,36,.1);background:var(--paper)}
+
+@media (max-width:760px){.rail{display:none}header{justify-content:center}}
+/* Reduced motion: everything static and legible; the current is drawn once, flat */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .logo-draw{stroke-dashoffset:0}
+  .card svg path{stroke-dasharray:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+
+<svg id="current" aria-hidden="true" focusable="false"><g id="lines"></g></svg>
+
+<header>
+  <a class="brand" href="#inicio" aria-label="Turnon Consulting, página inicial">
+    <!-- Stand-in logo: concentric circles + parallel curved lines (real file not available) -->
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <circle class="logo-draw dot" style="--i:0" cx="32" cy="32" r="6" pathLength="1"/>
+      <circle class="logo-draw" style="--i:1" cx="32" cy="32" r="13" pathLength="1"/>
+      <circle class="logo-draw" style="--i:2" cx="32" cy="32" r="21" pathLength="1"/>
+    </svg>
+    Turnon
+  </a>
+  <nav aria-label="Principal">
+    <ul>
+      <li><a href="#inicio" aria-current="page">Home</a></li>
+      <li><a href="#sobre">Sobre nós</a></li>
+      <li><a href="#solucoes">Soluções</a></li>
+      <li><a href="#resultados">Resultados Reais</a></li>
+      <li><a href="#abordagem">Abordagem</a></li>
+      <li><a href="#contactos">Contactos</a></li>
+    </ul>
+  </nav>
+</header>
+
+<ul class="rail" aria-label="Posição na página">
+  <li><a href="#inicio" data-stop="inicio"><span>Início</span><b></b></a></li>
+  <li><a href="#solucoes" data-stop="solucoes"><span>Onde Intervimos</span><b></b></a></li>
+</ul>
+
+<main id="conteudo">
+  <section class="hero" id="inicio">
+    <!-- Stand-in logo mark: four parallel curved lines over concentric circles -->
+    <svg class="hero-logo" viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="logo-draw dot" style="--i:0" cx="100" cy="100" r="14" pathLength="1"/>
+      <circle class="logo-draw" style="--i:1" cx="100" cy="100" r="34" pathLength="1"/>
+      <circle class="logo-draw" style="--i:2" cx="100" cy="100" r="58" pathLength="1"/>
+      <path class="logo-draw" style="--i:3" pathLength="1" d="M10 150 C 60 150, 80 60, 190 60"/>
+      <path class="logo-draw" style="--i:4" pathLength="1" d="M10 162 C 66 162, 88 72, 190 72"/>
+      <path class="logo-draw" style="--i:5" pathLength="1" d="M10 174 C 72 174, 96 84, 190 84"/>
+      <path class="logo-draw" style="--i:6" pathLength="1" d="M10 186 C 78 186, 104 96, 190 96"/>
+    </svg>
+    <p class="badge"><i></i>Parceiro Oficial Blanchard em Portugal</p>
+    <h1>Energize Your <em>Development</em></h1>
+    <p class="lead">Desbloqueamos o desenvolvimento, promovemos a eficácia da liderança e sustentamos decisões críticas de talento.</p>
+    <div class="actions">
+      <a class="btn primary" href="#contactos">Iniciar Conversa <span aria-hidden="true">→</span></a>
+      <a class="btn ghost" href="#solucoes">Conhecer Soluções</a>
+    </div>
+  </section>
+
+  <section class="solutions" id="solucoes" aria-labelledby="t-solucoes">
+    <h2 id="t-solucoes">Onde Intervimos</h2>
+    <div class="cards">
+      <a class="card" href="#lideranca">
+        <svg viewBox="0 0 200 46" aria-hidden="true"><path d="M0 12 C 60 12, 110 34, 200 34"/><path d="M0 12 C 60 12, 110 34, 200 34"/><path d="M0 12 C 60 12, 110 34, 200 34"/></svg>
+        <h3>Liderança</h3>
+        <p>Desenvolvimento aplicado de líderes e equipas, com foco na qualidade da decisão e na eficácia da execução.</p>
+      </a>
+      <a class="card" href="#selecao">
+        <svg viewBox="0 0 200 46" aria-hidden="true"><path d="M0 34 C 70 34, 110 10, 200 10"/><path d="M0 34 C 70 34, 110 10, 200 10"/><path d="M0 34 C 70 34, 110 10, 200 10"/></svg>
+        <h3>Seleção Estratégica</h3>
+        <p>Decisões críticas de talento em funções-chave, com impacto direto no desempenho organizacional.</p>
+      </a>
+      <a class="card" href="#outras">
+        <svg viewBox="0 0 200 46" aria-hidden="true"><path d="M0 22 C 50 4, 100 40, 200 22"/><path d="M0 22 C 50 4, 100 40, 200 22"/><path d="M0 22 C 50 4, 100 40, 200 22"/></svg>
+        <h3>Outras Soluções</h3>
+        <p>Estruturação de People &amp; Culture, HR Interim Management e projetos específicos de Talent Management.</p>
+      </a>
+    </div>
+  </section>
+</main>
+<footer>Turnon Consulting, Lisboa. Exploração de design 04, logótipo provisório.</footer>
+
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg", N = 9, STEP = 15, SAMPLES = 36;
+  const svg = document.getElementById("current"), g = document.getElementById("lines");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const paths = [];
+  for (let i = 0; i < N; i++) {          // 9 parallel lines = the logo strokes, scaled up to a page-wide current
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("stroke-width", i === 4 ? 2.4 : 1.4);
+    p.setAttribute("opacity", (0.16 + 0.1 * Math.sin(i / (N - 1) * Math.PI)).toFixed(2));
+    g.appendChild(p); paths.push(p);
+  }
+  let W = innerWidth, H = innerHeight, phase = 0, vel = 0, lastY = scrollY, last = performance.now();
+  const target = { x: W * .7, y: H * .5, s: 0 }, att = { x: W * .7, y: H * .5, s: 0 }; // attractor: cursor or hovered card
+  let progress = 0;
+
+  function measure() {
+    W = innerWidth; H = innerHeight; svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const max = document.documentElement.scrollHeight - H; progress = max > 0 ? scrollY / max : 0;
+  }
+  function draw() {
+    const base = H * (0.28 + 0.5 * progress);            // scroll position = progress along the flow
+    const amp = H * 0.09, k = Math.PI * 2 / (W * 0.9);
+    for (let i = 0; i < N; i++) {
+      let d = "";
+      for (let s = 0; s <= SAMPLES; s++) {
+        const x = (s / SAMPLES) * (W + 80) - 40;
+        let y = base + (i - N / 2) * STEP * (1 + 0.5 * x / W)
+              + amp * Math.sin(x * k + phase) + amp * .4 * Math.sin(x * k * 2.3 - phase * 1.4 + i * .05);
+        const dx = x - att.x, pull = Math.exp(-(dx * dx) / (2 * (W * .14) ** 2)) * att.s;
+        y += (att.y - y) * 0.4 * pull;                   // lines bend toward the attractor, keeping their order
+        d += (s ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+      }
+      paths[i].setAttribute("d", d);
+    }
+  }
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    vel += (Math.min(Math.abs(scrollY - lastY) / Math.max(dt, .001), 3000) / 3000 - vel) * .08; lastY = scrollY;
+    phase += dt * (0.35 + vel * 3);                      // idle drift 0.35 rad/s; fast scroll speeds the flow up to ~9x
+    att.x += (target.x - att.x) * .08; att.y += (target.y - att.y) * .08; att.s += (target.s - att.s) * .06;
+    draw(); if (!reduce.matches && !document.hidden) requestAnimationFrame(tick); else running = false;
+  }
+  let running = false;
+  const start = () => { if (!running && !reduce.matches) { running = true; last = performance.now(); requestAnimationFrame(tick); } };
+  measure(); draw(); start();
+  addEventListener("resize", () => { measure(); draw(); });
+  addEventListener("scroll", () => { measure(); if (reduce.matches) draw(); }, { passive: true });
+  document.addEventListener("visibilitychange", start); reduce.addEventListener("change", () => { draw(); start(); });
+  matchMedia("(pointer:fine)").matches && addEventListener("pointermove", e => { target.x = e.clientX; target.y = e.clientY; target.s = .55; }, { passive: true });
+  document.addEventListener("pointerleave", () => target.s = 0);
+
+  // Hover or focus on a card pulls the current to that card (meaning: attention draws energy)
+  document.querySelectorAll(".card").forEach(c => {
+    const on = () => { const r = c.getBoundingClientRect(); target.x = r.left + r.width / 2; target.y = r.top + 40; target.s = 1; };
+    c.addEventListener("pointerenter", on); c.addEventListener("focus", on);
+    c.addEventListener("blur", () => target.s = 0);
+  });
+
+  // Rail: mark the current stop
+  const stops = [...document.querySelectorAll("[data-stop]")];
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && stops.forEach(a =>
+    a.setAttribute("aria-current", String(a.dataset.stop === e.target.id)))), { threshold: .5 });
+  stops.forEach(a => io.observe(document.getElementById(a.dataset.stop)));
+})();
+</script>
+</body>
+</html>

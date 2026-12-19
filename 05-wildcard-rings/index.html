@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turnon Consulting · exploração 05</title>
+<!-- Exploration 05 "Growth rings". Logo is a STAND-IN (original file not available). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ink:#0A2A2D; --teal:#0B7A78; --teal-lt:#2FB5AE; --paper:#F5F2EA; --mist:#DDEBE8; --slate:#4A6466; --amber:#E9A23B;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,.8,.24,1); --grow:cubic-bezier(.3,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:1.0625rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+.wrap{width:min(1180px,100% - 3rem);margin-inline:auto}
+
+/* NAV */
+header{position:sticky;top:0;z-index:20;background:rgba(245,242,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--mist)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.9rem 0}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-family:var(--serif);font-size:1.25rem}
+.brand svg{width:34px;height:34px}
+nav ul{display:flex;gap:1.6rem;list-style:none;padding:0;flex-wrap:wrap}
+nav a{font-size:.95rem;font-weight:500;text-decoration:none;padding:.4rem 0;position:relative}
+/* underline is a ring arc stand-in: a simple line that grows from the left */
+nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+nav a:hover::after,nav a:focus-visible::after,nav a[aria-current]::after{transform:scaleX(1)}
+
+/* HERO */
+.hero{background:var(--ink);color:var(--paper);overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:2rem;padding:5rem 0 5.5rem}
+.badge{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--teal-lt);color:var(--teal-lt);border-radius:999px;padding:.35rem .9rem;font-size:.85rem;font-weight:600;letter-spacing:.02em}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--teal-lt)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.04;letter-spacing:-.02em;margin:1.4rem 0 1.2rem}
+h1 em{font-style:italic;color:var(--teal-lt)}
+.lead{max-width:34rem;font-size:1.15rem;color:#D3E3E0}
+.cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:.8rem 1.6rem;border-radius:999px;font-weight:600;text-decoration:none;font-size:1rem;border:2px solid transparent;transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+.btn.primary{background:var(--teal-lt);color:var(--ink)}
+.btn.primary:hover{background:var(--paper);transform:translateX(3px)}
+.btn.ghost{border-color:var(--teal-lt);color:var(--paper)}
+.btn.ghost:hover{background:rgba(47,181,174,.15)}
+.hero :focus-visible{outline-color:var(--amber)}
+
+/* Logo-stroke animation: strokes draw on load, rings expand outward one by one */
+.mark{width:100%;max-width:460px;justify-self:center}
+.mark .ring,.mark .line{fill:none;stroke-linecap:round}
+.mark .ring{stroke:var(--teal-lt);stroke-width:2}
+.mark .line{stroke:var(--teal-lt);stroke-width:2.5}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.6s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.mark .r2{stroke:var(--teal);opacity:.9}
+.mark .r4{stroke:var(--amber);stroke-width:3}
+.mark g.breathe{transform-origin:200px 200px}
+
+/* SECTION: ONDE INTERVIMOS */
+.areas{padding:6rem 0;background:var(--paper)}
+.areas h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3rem);letter-spacing:-.01em;margin-bottom:3rem}
+.grid{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:3.5rem;align-items:center}
+.system{position:sticky;top:6rem}
+.system svg{width:100%;height:auto;display:block}
+.system .rg{fill:none;stroke:var(--teal);stroke-width:1.5;opacity:.35;transform-origin:200px 200px;transition:transform .7s var(--grow),opacity .4s,stroke-width .4s}
+.system .rg.on{opacity:1;stroke-width:5;stroke:var(--teal);transform:scale(1.07)}
+.system .core{fill:var(--ink)}
+.system text{font-family:var(--sans);font-size:12px;fill:var(--slate);font-weight:600}
+.system text.on{fill:var(--ink)}
+.cards{display:grid;gap:1rem}
+.card{border:1px solid var(--mist);border-radius:28px;background:#fff;padding:1.6rem 1.8rem;transition:border-color .4s,background .4s,box-shadow .4s var(--ease)}
+.card h3{font-family:var(--serif);font-weight:500;font-size:1.6rem}
+.card h3 button{all:unset;cursor:pointer;display:flex;width:100%;justify-content:space-between;align-items:center;gap:1rem}
+.card h3 button:focus-visible{outline:3px solid var(--ink);outline-offset:6px;border-radius:8px}
+.card .dot{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--teal);display:grid;place-items:center;color:var(--teal);transition:transform .5s var(--grow),background .3s,color .3s}
+.card .body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .5s var(--ease)}
+.card .body>div{overflow:hidden}
+.card p{color:var(--slate);padding-top:.7rem;max-width:34rem}
+.js .card.closed .body{grid-template-rows:0fr}
+.card.open{border-color:var(--teal);background:var(--mist);box-shadow:0 14px 40px -22px rgba(10,42,45,.5)}
+.card.open .dot{background:var(--teal);color:var(--paper);transform:scale(1.15)}
+.card.open p{color:var(--ink)}
+
+/* Fixed growth gauge: one more ring per scroll stage */
+.gauge{position:fixed;right:1.2rem;bottom:1.2rem;width:64px;height:64px;z-index:15;pointer-events:none}
+.gauge circle{fill:none;stroke:var(--teal);stroke-width:2;opacity:0;transform-origin:32px 32px;transform:scale(.4);transition:transform .8s var(--grow),opacity .6s}
+.gauge circle.on{opacity:.9;transform:scale(1)}
+.gauge circle.a{stroke:var(--amber)}
+
+footer{background:var(--ink);color:#B9CFCC;padding:2rem 0;font-size:.9rem}
+
+/* Small screens: plain stacked cards, no ring diagram, all text open */
+@media (max-width:900px){
+  .hero .wrap,.grid{grid-template-columns:1fr}
+  .mark{max-width:260px;order:-1;justify-self:start}
+  .system,.gauge{display:none}
+  nav ul{gap:1rem}
+  .js .card.closed .body{grid-template-rows:1fr}
+  .card .dot{display:none}
+}
+/* Reduced motion: final state shown at once, no draw, no growth */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .draw{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#" aria-label="Turnon Consulting, página inicial">
+      <!-- STAND-IN logo: concentric circles and curved parallel lines -->
+      <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#0B7A78" stroke-width="2" stroke-linecap="round">
+        <circle cx="20" cy="20" r="4"/><circle cx="20" cy="20" r="9"/><circle cx="20" cy="20" r="14"/>
+        <path d="M3 30 C12 26 18 36 37 28" stroke="#E9A23B"/>
+      </svg>
+      Turnon
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#" aria-current="page">Home</a></li>
+        <li><a href="#">Sobre nós</a></li>
+        <li><a href="#solucoes">Soluções</a></li>
+        <li><a href="#">Resultados Reais</a></li>
+        <li><a href="#">Abordagem</a></li>
+        <li><a href="#">Contactos</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="titulo">
+  <div class="wrap">
+    <div>
+      <p class="badge"><i aria-hidden="true"></i>Parceiro Oficial Blanchard em Portugal</p>
+      <h1 id="titulo">Energize <em>Your</em> Development</h1>
+      <p class="lead">Desbloqueamos o desenvolvimento, promovemos a eficácia da liderança e sustentamos decisões críticas de talento.</p>
+      <div class="cta">
+        <a class="btn primary" href="#">Iniciar Conversa →</a>
+        <a class="btn ghost" href="#solucoes">Conhecer Soluções</a>
+      </div>
+    </div>
+    <!-- Stand-in logo mark, drawn on load. Decorative: the h1 carries the meaning. -->
+    <svg class="mark" viewBox="0 0 400 400" aria-hidden="true">
+      <g class="breathe">
+        <circle class="ring draw r1" cx="200" cy="200" r="34"  style="--len:214;--d:.1s"/>
+        <circle class="ring draw r2" cx="200" cy="200" r="76"  style="--len:478;--d:.5s"/>
+        <circle class="ring draw r3" cx="200" cy="200" r="122" style="--len:767;--d:.9s"/>
+        <circle class="ring draw r4" cx="200" cy="200" r="170" style="--len:1068;--d:1.3s"/>
+      </g>
+      <path class="line draw" d="M20 300 C110 250 170 360 380 250" style="--len:420;--d:1.7s"/>
+      <path class="line draw" d="M20 318 C110 268 170 378 380 268" style="--len:420;--d:1.85s;opacity:.7"/>
+      <path class="line draw" d="M20 336 C110 286 170 396 380 286" style="--len:420;--d:2s;opacity:.45"/>
+    </svg>
+  </div>
+</section>
+
+<section class="areas" id="solucoes" aria-labelledby="intervimos">
+  <div class="wrap">
+    <h2 id="intervimos">Onde Intervimos</h2>
+    <div class="grid">
+      <div class="system" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <circle class="core" cx="200" cy="200" r="18"/>
+          <circle class="rg" data-i="0" cx="200" cy="200" r="70"/>
+          <circle class="rg" data-i="1" cx="200" cy="200" r="120"/>
+          <circle class="rg" data-i="2" cx="200" cy="200" r="170"/>
+          <text data-t="0" x="200" y="114" text-anchor="middle">Liderança</text>
+          <text data-t="1" x="200" y="64" text-anchor="middle">Seleção Estratégica</text>
+          <text data-t="2" x="200" y="14" text-anchor="middle">Outras Soluções</text>
+        </svg>
+      </div>
+      <div class="cards">
+        <article class="card" data-i="0">
+          <h3><button type="button" aria-expanded="true" aria-controls="p0">Liderança <span class="dot" aria-hidden="true">+</span></button></h3>
+          <div class="body" id="p0"><div><p>Desenvolvimento aplicado de líderes e equipas, com foco na qualidade da decisão e na eficácia da execução.</p></div></div>
+        </article>
+        <article class="card" data-i="1">
+          <h3><button type="button" aria-expanded="true" aria-controls="p1">Seleção Estratégica <span class="dot" aria-hidden="true">+</span></button></h3>
+          <div class="body" id="p1"><div><p>Decisões críticas de talento em funções-chave, com impacto direto no desempenho organizacional.</p></div></div>
+        </article>
+        <article class="card" data-i="2">
+          <h3><button type="button" aria-expanded="true" aria-controls="p2">Outras Soluções <span class="dot" aria-hidden="true">+</span></button></h3>
+          <div class="body" id="p2"><div><p>Estruturação de People &amp; Culture, HR Interim Management e projetos específicos de Talent Management.</p></div></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Turnon Consulting · Lisboa</div></footer>
+
+<svg class="gauge" viewBox="0 0 64 64" aria-hidden="true">
+  <circle cx="32" cy="32" r="6"/><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="22"/><circle class="a" cx="32" cy="32" r="30"/>
+</svg>
+
+<script>
+(function(){
+  var root=document.documentElement; root.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wide=matchMedia('(min-width:901px)');
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var rings=[].slice.call(document.querySelectorAll('.rg'));
+  var labels=[].slice.call(document.querySelectorAll('.system text'));
+  var hoverOK=matchMedia('(hover:hover)').matches;
+
+  // One area open at a time: the ring grows with it (development as outward growth).
+  function open(i){
+    cards.forEach(function(c,k){
+      var on=k===i; c.classList.toggle('open',on); c.classList.toggle('closed',!on);
+      c.querySelector('button').setAttribute('aria-expanded', wide.matches? String(on):'true');
+    });
+    rings.forEach(function(r,k){r.classList.toggle('on',k===i)});
+    labels.forEach(function(t,k){t.classList.toggle('on',k===i)});
+  }
+  open(0);
+  cards.forEach(function(c,i){
+    c.querySelector('button').addEventListener('click',function(){open(i)});
+    c.addEventListener('focusin',function(){open(i)});
+    if(hoverOK) c.addEventListener('mouseenter',function(){open(i)});
+  });
+  wide.addEventListener('change',function(){open(cards.findIndex(function(c){return c.classList.contains('open')}))});
+
+  // Scroll adds rings to the gauge: 1 at top, one more per quarter of the page.
+  var g=[].slice.call(document.querySelectorAll('.gauge circle'));
+  function scroll(){
+    var max=document.documentElement.scrollHeight-innerHeight;
+    var p=max>0?scrollY/max:0, n=1+Math.floor(p*3.999);
+    g.forEach(function(c,k){c.classList.toggle('on',k<n)});
+  }
+  addEventListener('scroll',scroll,{passive:true}); scroll();
+})();
+</script>
+</body>
+</html>
